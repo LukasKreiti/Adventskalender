@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adventskalender Gewinncheck</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, festlich, aber klar – ein Werkzeug fürs Nachschauen
+   IDEA: Los-Abschnitte / Kalendernummern wie gestempelte Tickets
+   PICTURE: Reihe von Ticket-Karten, die nach dem Prüfen ihren Stempel bekommen
+   COLOUR and TYPE: Tannengrün dominant, Weiß, Kerzengold als Akzent, Rot nur für Gewinn; Fraunces + Figtree
+   LAYOUT: Titel + großer Prüfen-Button, darunter die Tickets, unten Daten aktualisieren */
+:root{color-scheme:light dark;--bg:light-dark(#f4f6f2,#0e1a14);--pine:light-dark(#17432f,#123826);--card:light-dark(#ffffff,#16251d);--ink:light-dark(#14201a,#eef3ef);--mute:light-dark(#5a6b61,#9fb2a6);--gold:#e6b437;--win:#c8202f;--line:light-dark(#dde4de,#2a3b31)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Fraunces,Georgia,serif;line-height:1.05;text-wrap:balance;margin:0}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.wrap{max-width:1040px;margin:0 auto}
+button{font:inherit;cursor:pointer;border-radius:12px;min-height:44px}
+button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--pine);color:#fff;position:relative;overflow:hidden}
+.hero h1{font-size:clamp(32px,5vw,50px);font-weight:800;max-width:16ch}
+.hero p{margin:12px 0 0;color:#d6e5dc;max-width:58ch}
+.go{margin-top:24px;background:var(--gold);color:#1b1404;border:0;padding:14px 28px;font-size:18px;font-weight:700;box-shadow:0 4px 0 #a97f17}
+.go:active{transform:translateY(2px);box-shadow:0 2px 0 #a97f17}
+.stars{position:absolute;right:-20px;top:-10px;width:260px;opacity:.18;pointer-events:none}
+.verdict{margin-top:20px;font-size:20px;font-weight:700;min-height:1.5em}
+</style>
+<header class="band hero">
+  <svg class="stars" viewBox="0 0 100 100" aria-hidden="true"><g fill="#e6b437"><path id="s" d="M50 5l6 18h19l-15 11 6 18-16-11-16 11 6-18-15-11h19z"/><use href="#s" transform="translate(30 45) scale(.5)"/><use href="#s" transform="translate(-5 50) scale(.35)"/></g></svg>
+  <div class="wrap">
+    <h1>Hat jemand von uns gewonnen?</h1>
+    <p>Lionsclub Pfaffenhofen · Adventskalender 2026. Drück auf Prüfen, dann siehst du für die Kalender von Kreiti, Kathi und Lukas, ob eine Nummer bei einer Ziehung dabei war, auch über die Endziffer.</p>
+    <button class="go" id="check">Jetzt prüfen</button>
+    <div class="verdict" id="verdict" aria-live="polite"></div>
+  </div>
+</header>
+
+<style>
+.tickets{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}
+.t{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 16px 14px;position:relative;
+  -webkit-mask:radial-gradient(circle 9px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 9px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat;
+  mask:radial-gradient(circle 9px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 9px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat}
+.t .who{font-size:13px;font-weight:700;color:var(--pine);text-transform:none}
+:root[data-theme=dark] .t .who{color:#8fd1ab}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .t .who{color:#8fd1ab}}
+.t .n{font-family:Fraunces,Georgia,serif;font-size:30px;font-weight:600;letter-spacing:.04em;font-variant-numeric:tabular-nums}
+.t .s{margin-top:6px;font-size:14px;color:var(--mute)}
+.t.won{border-color:var(--win)}.t.won .s{color:var(--ink)}
+.t .badge{display:inline-block;margin-top:8px;padding:2px 10px;border-radius:99px;font-size:13px;font-weight:700;background:var(--line);color:var(--mute)}
+.t.won .badge{background:var(--win);color:#fff}
+.t.pop{animation:pop .35s ease}@keyframes pop{50%{transform:scale(1.04)}}
+.edit{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+.edit textarea{font:15px/1.5 Figtree,system-ui,sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);flex:1 1 300px;min-height:96px}
+#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+.ghost{background:transparent;border:1px solid var(--line);color:var(--ink);padding:8px 16px}
+.small{font-size:13px;color:var(--mute);margin:10px 0 0}
+</style>
+<main class="band"><div class="wrap">
+  <h2 style="font-size:28px">Deine Nummern</h2>
+  <div class="tickets" id="tickets" style="margin-top:18px"></div>
+  <div class="edit">
+    <textarea id="nums" aria-label="Nummern je Person, eine Zeile pro Person"></textarea>
+    <button class="ghost" id="save">Nummern übernehmen</button>
+  </div>
+  <p class="small">Eine Zeile pro Person, z. B. „Kathi: 03194, 03195“.</p>
+  <p class="small" id="src"></p>
+</div></main>
+
+<style>
+.upd{border-top:1px solid var(--line)}
+.upd textarea{width:100%;min-height:140px;font:14px/1.4 ui-monospace,Menlo,monospace;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);margin-top:12px}
+.upd ol{padding-left:20px;margin:8px 0 0}.upd a{color:inherit}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.prim{background:var(--pine);color:#fff;border:0;padding:8px 18px;font-weight:600}
+</style>
+<section class="band upd"><div class="wrap">
+  <h2 style="font-size:24px">Falls ein Tag fehlt</h2>
+  <p style="margin:8px 0 0;max-width:62ch">Die Gewinnlisten werden jeden Tag um 7 und um 10 Uhr automatisch vom Lionsclub geholt. Aktueller Stand: bis zum <b id="last">9. Dezember</b>. Wenn ein Tag noch fehlt, kannst du ihn selbst nachladen:</p>
+  <ol>
+    <li>Öffne die <a href="https://lionsclub-pfaffenhofen.de/adventskalender-2026/">Gewinnseite des Lionsclubs</a>.</li>
+    <li>Alles markieren und kopieren (Strg+A, Strg+C – am Handy „Alle auswählen“).</li>
+    <li>Hier einfügen und auf „Übernehmen“ drücken. Danach gleich neu prüfen.</li>
+  </ol>
+  <textarea id="paste" placeholder="Text der Gewinnseite hier einfügen …"></textarea>
+  <div class="row"><button class="prim" id="load">Übernehmen</button><button class="ghost" id="reset">Auf eingebaute Liste zurücksetzen</button></div>
+  <p class="small" id="msg" aria-live="polite"></p>
+</div></section>
+
+<script>
+{
+const DEFAULT_PEOPLE="Kreiti: 03068, 03192, 03193\nKathi: 03194, 03195, 03000\nLukas: 03196, 03198, 03070";
+const BUILTIN=`1. Dezember
+Stirnlampen Premium von GSB (je 25 €)
+00597, 01096, 01325, 02535, 02801, 04376, 04716, 05430, 05444, 06083, 06579, 08268, 08893, 09845
+Gutscheine Spargelhof Schiebel (je 20 €)
+02034, 05435, 08321, 08359, 08734
+Gutscheine Götz Apotheke (je 20 €)
+00769, 01208, 02174, 08547, 08979
+Gutscheine regionaler Erzeugermarkt (je 10 €)
+00580, 00691, 01251, 01319, 02645, 03378, 03997, 04127, 04562, 04682, 04731, 05014, 05249, 06011, 07196, 07751, 08330, 08619, 08678, 08906
+Edelstahl Pflanzkasten RS Trading (je 250 €)
+02776, 03777
+2. Dezember
+Bildschirm- und Brillenreiniger DIE OPTIKMEISTEREI (je 9,90 €)
+Endziffer 1
+Überraschungspaket (417 €)
+08607
+3. Dezember
+Gutscheine Wiesender Naturbackstube (je 5 €)
+Endziffer 7
+Gutscheine Daubmeier Spiel- und Bürowaren (je 15 €)
+02388, 04180, 04771, 05948, 07051, 07392, 08136, 08940, 08947, 09299
+City-Gutscheine ProWirtschaft (je 25 €)
+00044, 00649, 00679, 00680, 00845, 01193, 01226, 02253, 02877, 03340, 03511, 03639, 04070, 04399, 05044, 05315, 05649, 08232, 08684, 08925
+2 Nächte 4-Sterne-Pension von Thaler Gartenbau (je 180 €)
+00416, 03459
+4. Dezember
+Uhren Chronos Manufactures (je 350 €)
+00760, 01413, 04528, 05666, 06233, 06566, 06628, 06934, 07346, 08702
+Gutscheine Klosterschenke Scheyern (je 30 €)
+00676, 01401, 04634, 07076, 08677
+Überraschungspaket (318 €)
+03051
+5. Dezember
+Picknickdecken mit Fahrradwerkzeug von GSB (je 35 €)
+01160, 02129, 02379, 03853, 04832, 04929, 04999, 05259, 06462, 06648, 06777, 07081, 08303, 09265, 09597
+SUV-Wochenende Mercedes Praunsmändtl (750 €)
+07520
+6. Dezember
+Apple AirTag von camLine (je 39 €)
+00365, 00886, 01081, 01772, 02985, 03850, 03985, 04900, 05043, 05377, 05777, 06439, 07351, 07660, 08162, 08533, 08654, 09847, 09872, 09949
+Leatherman Tool Bond von GSB (je 69 €)
+00135, 00693, 03332, 04256, 05566, 07108, 08620, 09103, 09744, 09939
+Gutscheine Futterstadl Pfaffenhofen (je 20 €)
+03688, 05387, 09096
+Betonbohrer- und Bitset MOSER (je 89 €)
+04671, 04894
+7. Dezember
+Professionelle Zahnreinigungen (je 100 €)
+03045, 05060, 09369, 09675, 09778
+Gutscheine Waschbär Pfaffenhofen (je 15 €)
+00514, 01405, 01903, 02099, 02100, 04196, 04490, 05038, 05215, 05432, 05783, 06721, 07154, 08160, 08199
+Gutscheine Weinkistl Pfaffenhofen (je 10 €)
+00010, 00022, 00177, 00304, 01176, 01254, 01571, 01663, 02160, 02384, 02386, 03716, 03726, 03995, 04109, 04800, 04849, 05459, 05985, 06172, 06193, 06197, 06551, 06673, 07984, 08188, 08469, 08872, 09350, 09582
+Überraschungspaket (283 €)
+05603
+8. Dezember
+Lachsportionen Lachshaus Riga (je 13 €)
+00823, 00827, 01387, 02452, 02779, 03510, 04287, 05203, 06689, 07234, 07840, 07948, 08329, 09624, 09670
+Elektrische Zahnbürsten Oral-B iO (je 200 €)
+03430, 04684, 05749
+Thermo-Trinkflaschen VE plan (je 70 €)
+01427, 01594, 05536, 06264, 08858
+9. Dezember
+Cabrio-Wochenende BMW Hofmann (250 €)
+09112
+Gutscheine Klosterbrauerei Scheyern (je 20 €)
+02432, 02545, 03121, 04559, 05565, 06705, 07658, 07764, 08650, 08901
+Gutscheine Klostermetzgerei Scheyern (je 20 €)
+01747, 03800, 05055, 05860, 06124, 06483, 07224, 07981, 08918, 09045
+Holzschneidebretter Eiche von EICHENSEHER INGENIEURE (je 44 €)
+00486, 00511, 00523, 00753, 00830, 00890, 01404, 01824, 01989, 02381, 02427, 02465, 03063, 03071, 03455, 03599, 03687, 03708, 03740, 04956, 05018, 05142, 05175, 05493, 05976, 06044, 06045, 06595, 06598, 06678, 06949, 07071, 07275, 07478, 07691, 07790, 07849, 07928, 08263, 08545, 08625, 08830, 09001, 09197, 09520, 09687, 09849, 09882, 09896, 09990`;
+
+const $=id=>document.getElementById(id);
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}};
+
+// Text der Gewinnseite -> [{day, prize, nums:[...], endz:null|"1"}]
+function parse(text){
+  const out=[];let day=null,prize="";
+  for(const raw of text.split(/\r?\n/)){
+    const l=raw.trim();if(!l)continue;
+    const d=l.match(/^(\d{1,2})\.\s*Dezember\s*$/);
+    if(d){day=+d[1];prize="";continue}
+    if(day==null)continue;
+    const e=l.match(/^Endziffern?\s+([\d,\sund]+)$/i);
+    if(e){out.push({day,prize,nums:[],endz:e[1].match(/\d/g)});continue}
+    if(/^[\d,;\s]+$/.test(l)){const n=l.match(/\b\d{5}\b/g);if(n){out.push({day,prize,nums:n,endz:null});continue}}
+    if(/^(Startseite|Datenschutz|Impressum|Lions Club)/.test(l)){day=null;continue}
+    prize=l;
+  }
+  return out;
+}
+
+let draws=[],nums=[],remote=null;
+const lastOf=a=>a.length?Math.max(...a.map(d=>d.day)):0;
+function loadDraws(){
+  const t=store.get("lc26-text");
+  let local=parse(t||BUILTIN);if(!local.length)local=parse(BUILTIN);
+  let label=t?"Eigene eingefügte Liste":"Eingebaute Liste";
+  draws=local;
+  if(remote&&remote.draws.length&&lastOf(remote.draws)>=lastOf(local)){
+    draws=remote.draws;
+    label="Täglich vom Lionsclub geholt"+(remote.at?" (zuletzt "+remote.at+")":"");
+  }
+  const last=lastOf(draws);
+  $("last").textContent=last+". Dezember";
+  $("src").textContent=label+" · Ziehungen vom 1. bis "+last+". Dezember";
+}
+async function fetchRemote(){
+  try{
+    const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),10000);
+    const r=await fetch("data/draws.json?t="+Date.now(),{cache:"no-store",signal:ctl.signal});
+    clearTimeout(timer);
+    if(!r.ok)return;
+    const d=await r.json();
+    const list=(Array.isArray(d.draws)?d.draws:[]).map(x=>({
+      day:+x.day,prize:String(x.prize||""),
+      nums:(Array.isArray(x.nums)?x.nums:[]).map(String).filter(n=>/^\d{5}$/.test(n)),
+      endz:Array.isArray(x.endz)&&x.endz.length?x.endz.map(String):null
+    })).filter(x=>x.day>=1&&x.day<=24);
+    let at="";if(d.updatedAt){const t=new Date(d.updatedAt);if(!isNaN(t))at=t.toLocaleString("de-DE",{day:"numeric",month:"numeric",hour:"2-digit",minute:"2-digit"})}
+    remote={draws:list,at};
+  }catch(e){}
+}
+// "Name: 03068, 03192" je Zeile -> [{n,who}]
+function parsePeople(t){
+  const out=[],seen=new Set();
+  for(const line of t.split(/\r?\n/)){
+    const m=line.match(/^\s*([^:\d][^:]*):(.*)$/);
+    const who=m?m[1].trim():"",rest=m?m[2]:line;
+    for(const x of rest.match(/\d{1,5}/g)||[]){const n=x.padStart(5,"0");if(!seen.has(n)){seen.add(n);out.push({n,who})}}
+  }
+  return out;
+}
+function formatPeople(list){
+  const g=new Map();for(const x of list){if(!g.has(x.who))g.set(x.who,[]);g.get(x.who).push(x.n)}
+  return [...g].map(([w,ns])=>(w?w+": ":"")+ns.join(", ")).join("\n");
+}
+function loadNums(){
+  const s=store.get("lc26-people");
+  nums=parsePeople(s||DEFAULT_PEOPLE);
+  if(!nums.length)nums=parsePeople(DEFAULT_PEOPLE);
+  $("nums").value=formatPeople(nums);
+}
+function wins(n){
+  return draws.filter(d=>d.nums.includes(n)||(d.endz&&d.endz.includes(n.slice(-1))));
+}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function render(checked){
+  $("tickets").innerHTML=nums.map(({n,who})=>{
+    const head=`${who?`<div class="who">${esc(who)}</div>`:""}<div class="n">${esc(n)}</div>`;
+    if(!checked)return `<div class="t">${head}<div class="s">noch nicht geprüft</div></div>`;
+    const w=wins(n);
+    if(!w.length)return `<div class="t pop">${head}<span class="badge">Kein Gewinn</span></div>`;
+    return `<div class="t won pop">${head}<span class="badge">Gewonnen!</span>${w.map(x=>`<div class="s">${x.day}. Dez · ${esc(x.prize||"Gewinn")}${x.endz?" (Endziffer)":""}</div>`).join("")}</div>`;
+  }).join("");
+  if(checked){
+    const hit=nums.filter(x=>wins(x.n).length);
+    if(hit.length){
+      const names=[...new Set(hit.map(x=>x.who||"Nummer "+x.n))];
+      const say=names.length===1?names[0]+" hat":names.slice(0,-1).join(", ")+" und "+names.at(-1)+" haben";
+      $("verdict").textContent=`🎉 ${say} gewonnen! (${hit.map(x=>x.n).join(", ")}) Abholen bei Kratzer-Bikes mit dem Kalender.`;
+      confetti();
+    }else $("verdict").textContent="Leider noch kein Gewinn dabei. Morgen wieder schauen!";
+  }else $("verdict").textContent="";
+}
+
+$("check").addEventListener("click",async()=>{
+  const b=$("check");b.disabled=true;b.textContent="Lade aktuelle Ziehungen …";
+  await fetchRemote();loadDraws();render(true);
+  b.disabled=false;b.textContent="Jetzt prüfen";
+});
+$("save").addEventListener("click",()=>{
+  const p=parsePeople($("nums").value);if(!p.length)return;
+  nums=p;const t=formatPeople(nums);store.set("lc26-people",t);$("nums").value=t;render(false);
+});
+
+// Konfetti
+let confettiRun=0;
+function confetti(){
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  let c=$("confetti");
+  if(!c){c=document.createElement("canvas");c.id="confetti";c.setAttribute("aria-hidden","true");document.body.appendChild(c)}
+  const ctx=c.getContext("2d"),dpr=window.devicePixelRatio||1;
+  const W=innerWidth,H=innerHeight;c.width=W*dpr;c.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+  const cols=["#e6b437","#c8202f","#2f8f5b","#ffffff","#f28c28","#3a7bd5"];
+  const ps=[];
+  for(let i=0;i<180;i++){
+    const fromLeft=i%2===0;
+    ps.push({x:fromLeft?-10:W+10,y:H*0.65,vx:(fromLeft?1:-1)*(4+Math.random()*9),vy:-(9+Math.random()*12),
+      w:6+Math.random()*6,h:8+Math.random()*8,r:Math.random()*6.28,vr:(Math.random()-.5)*.4,c:cols[i%cols.length]});
+  }
+  const run=++confettiRun,start=performance.now();
+  function step(now){
+    if(run!==confettiRun)return;
+    ctx.clearRect(0,0,W,H);let alive=0;
+    for(const p of ps){
+      p.vy+=0.35;p.vx*=0.985;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;
+      if(p.y<H+20){alive++;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r);ctx.fillStyle=p.c;ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h*Math.abs(Math.cos(p.r*2)));ctx.restore()}
+    }
+    if(alive&&now-start<6000)requestAnimationFrame(step);else ctx.clearRect(0,0,W,H);
+  }
+  requestAnimationFrame(step);
+}
+$("load").addEventListener("click",()=>{
+  const t=$("paste").value;const p=parse(t);
+  if(!p.length){$("msg").textContent="Im eingefügten Text habe ich keine Gewinnlisten gefunden. Bitte die ganze Seite kopieren.";return}
+  store.set("lc26-text",t);loadDraws();$("paste").value="";
+  $("msg").textContent="Übernommen: "+p.length+" Gewinnlisten bis zum "+Math.max(...p.map(d=>d.day))+". Dezember.";
+  render(true);
+});
+$("reset").addEventListener("click",()=>{store.set("lc26-text",null);loadDraws();$("msg").textContent="Zurück auf die eingebaute Liste.";render(false)});
+
+loadDraws();loadNums();render(false);
+fetchRemote().then(loadDraws);
+}
+</script>
+</body>
+</html>
