@@ -1,10 +1,10 @@
 {
- "lastDay": 9,
- "updatedAt": "2026-12-09T09:27:46Z",
+ "lastDay": 10,
+ "updatedAt": "2026-12-10T07:53:23Z",
  "draws": [
   {
    "day": 1,
-   "prize": "Stirnlampen Premium von GSB (je 25 €)",
+   "prize": "Stirnlampen Premium, aufladbar von GSB im Wert von je 25 €",
    "nums": [
     "00597",
     "01096",
@@ -25,7 +25,7 @@
   },
   {
    "day": 1,
-   "prize": "Gutscheine Spargelhof Schiebel (je 20 €)",
+   "prize": "Gutscheine vom Spargelhof Schiebel im Wert von je 20 €",
    "nums": [
     "02034",
     "05435",
@@ -37,7 +37,7 @@
   },
   {
    "day": 1,
-   "prize": "Gutscheine Götz Apotheke (je 20 €)",
+   "prize": "Gutscheine von der Götz Apotheke im Wert von je 20 €",
    "nums": [
     "00769",
     "01208",
@@ -49,7 +49,7 @@
   },
   {
    "day": 1,
-   "prize": "Gutscheine regionaler Erzeugermarkt (je 10 €)",
+   "prize": "Gutscheine für den regionalen Erzeugermarkt von Direktvermarktung Pfaffenhofener Land und Hallertau e. V. im Wert von je 10 €",
    "nums": [
     "00580",
     "00691",
@@ -76,7 +76,7 @@
   },
   {
    "day": 1,
-   "prize": "Edelstahl Pflanzkasten RS Trading (je 250 €)",
+   "prize": "Edelstahl Pflanzkasten von RS Trading GmbH im Wert von je 250 €",
    "nums": [
     "02776",
     "03777"
@@ -85,7 +85,7 @@
   },
   {
    "day": 2,
-   "prize": "Bildschirm- und Brillenreiniger DIE OPTIKMEISTEREI (je 9,90 €)",
+   "prize": "Bildschirm- und Brillenreiniger von DIE OPTIKMEISTEREI im Wert von je 9,90 €",
    "nums": [],
    "endz": [
     "1"
@@ -93,7 +93,7 @@
   },
   {
    "day": 2,
-   "prize": "Überraschungspaket (417 €)",
+   "prize": "Überraschungspaket im Wert von 417 €",
    "nums": [
     "08607"
    ],
@@ -101,7 +101,7 @@
   },
   {
    "day": 3,
-   "prize": "Gutscheine Wiesender Naturbackstube (je 5 €)",
+   "prize": "Gutscheine von der Wiesender Naturbackstube im Wert von je 5 €",
    "nums": [],
    "endz": [
     "7"
@@ -109,7 +109,7 @@
   },
   {
    "day": 3,
-   "prize": "Gutscheine Daubmeier Spiel- und Bürowaren (je 15 €)",
+   "prize": "Gutscheine von Daubmeier Spiel- und Bürowaren im Wert von je 15 €",
    "nums": [
     "02388",
     "04180",
@@ -126,7 +126,7 @@
   },
   {
    "day": 3,
-   "prize": "City-Gutscheine ProWirtschaft (je 25 €)",
+   "prize": "City-Gutscheine von ProWirtschaft im Wert von je 25 €",
    "nums": [
     "00044",
     "00649",
@@ -153,7 +153,7 @@
   },
   {
    "day": 3,
-   "prize": "2 Nächte 4-Sterne-Pension von Thaler Gartenbau (je 180 €)",
+   "prize": "Gutscheine für 2 Nächte in einer 4-Sterne-Pension von Thaler Gartenbau im Wert von je 180 €",
    "nums": [
     "00416",
     "03459"
@@ -162,7 +162,7 @@
   },
   {
    "day": 4,
-   "prize": "Uhren Chronos Manufactures (je 350 €)",
+   "prize": "Hochwertige Uhren von Chronos Manufactures im Wert von je 350 €",
    "nums": [
     "00760",
     "01413",
@@ -179,7 +179,7 @@
   },
   {
    "day": 4,
-   "prize": "Gutscheine Klosterschenke Scheyern (je 30 €)",
+   "prize": "Gutscheine von der Klosterschenke Scheyern im Wert von je 30 €",
    "nums": [
     "00676",
     "01401",
@@ -191,7 +191,7 @@
   },
   {
    "day": 4,
-   "prize": "Überraschungspaket (318 €)",
+   "prize": "Überraschungspaket im Wert von 318 €",
    "nums": [
     "03051"
    ],
@@ -199,7 +199,7 @@
   },
   {
    "day": 5,
-   "prize": "Picknickdecken mit Fahrradwerkzeug von GSB (je 35 €)",
+   "prize": "Picknickdecken mit Fahrradwerkzeug von GSB im Wert von je 35 €",
    "nums": [
     "01160",
     "02129",
@@ -221,7 +221,7 @@
   },
   {
    "day": 5,
-   "prize": "SUV-Wochenende Mercedes Praunsmändtl (750 €)",
+   "prize": "SUV-Wochenende inkl. 500 km von Mercedes Praunsmändtl im Wert von 750 €",
    "nums": [
     "07520"
    ],
@@ -229,7 +229,7 @@
   },
   {
    "day": 6,
-   "prize": "Apple AirTag von camLine (je 39 €)",
+   "prize": "Apple AirTag von camLine GmbH im Wert von je 39 €",
    "nums": [
     "00365",
     "00886",
@@ -256,7 +256,7 @@
   },
   {
    "day": 6,
-   "prize": "Leatherman Tool Bond von GSB (je 69 €)",
+   "prize": "Leatherman Tool Bond von GSB im Wert von je 69 €",
    "nums": [
     "00135",
     "00693",
@@ -273,7 +273,7 @@
   },
   {
    "day": 6,
-   "prize": "Gutscheine Futterstadl Pfaffenhofen (je 20 €)",
+   "prize": "Gutscheine vom Futterstadl Pfaffenhofen im Wert von je 20 €",
    "nums": [
     "03688",
     "05387",
@@ -283,7 +283,7 @@
   },
   {
    "day": 6,
-   "prize": "Betonbohrer- und Bitset MOSER (je 89 €)",
+   "prize": "Betonbohrer-Satz 7-teilig und Bitset 31-teilig vom MOSER Agrar & Baufachzentrum im Wert von je 89 €",
    "nums": [
     "04671",
     "04894"
@@ -292,7 +292,7 @@
   },
   {
    "day": 7,
-   "prize": "Professionelle Zahnreinigungen (je 100 €)",
+   "prize": "Professionelle Zahnreinigungen der Zahnärzte Pfaffenhofen – Dr. Stefan Vrana & Kollegen im Wert von je 100 €",
    "nums": [
     "03045",
     "05060",
@@ -304,7 +304,7 @@
   },
   {
    "day": 7,
-   "prize": "Gutscheine Waschbär Pfaffenhofen (je 15 €)",
+   "prize": "Gutscheine vom Waschbär Pfaffenhofen im Wert von je 15 €",
    "nums": [
     "00514",
     "01405",
@@ -326,7 +326,7 @@
   },
   {
    "day": 7,
-   "prize": "Gutscheine Weinkistl Pfaffenhofen (je 10 €)",
+   "prize": "Gutscheine vom Weinkistl Pfaffenhofen im Wert von je 10 €",
    "nums": [
     "00010",
     "00022",
@@ -363,7 +363,7 @@
   },
   {
    "day": 7,
-   "prize": "Überraschungspaket (283 €)",
+   "prize": "Überraschungspaket im Wert von 283 €",
    "nums": [
     "05603"
    ],
@@ -371,7 +371,7 @@
   },
   {
    "day": 8,
-   "prize": "Lachsportionen Lachshaus Riga (je 13 €)",
+   "prize": "Lachsportionen vom Lachshaus Riga im Wert von je 13 €",
    "nums": [
     "00823",
     "00827",
@@ -393,7 +393,7 @@
   },
   {
    "day": 8,
-   "prize": "Elektrische Zahnbürsten Oral-B iO (je 200 €)",
+   "prize": "Elektrische Zahnbürsten Oral-B iO Series von der Zahnarztpraxis Dr. Matthias Streussnig im Wert von je 200 €",
    "nums": [
     "03430",
     "04684",
@@ -403,7 +403,7 @@
   },
   {
    "day": 8,
-   "prize": "Thermo-Trinkflaschen VE plan (je 70 €)",
+   "prize": "Thermo-Trinkflaschen von VE plan GmbH im Wert von je 70 €",
    "nums": [
     "01427",
     "01594",
@@ -415,7 +415,7 @@
   },
   {
    "day": 9,
-   "prize": "Cabrio-Wochenende BMW Hofmann (250 €)",
+   "prize": "Cabrio-Wochenende von BMW Hofmann im Wert von 250 €",
    "nums": [
     "09112"
    ],
@@ -423,7 +423,7 @@
   },
   {
    "day": 9,
-   "prize": "Gutscheine Klosterbrauerei Scheyern (je 20 €)",
+   "prize": "Gutscheine von der Klosterbrauerei Scheyern im Wert von je 20 €",
    "nums": [
     "02432",
     "02545",
@@ -440,7 +440,7 @@
   },
   {
    "day": 9,
-   "prize": "Gutscheine Klostermetzgerei Scheyern (je 20 €)",
+   "prize": "Gutscheine von der Klostermetzgerei Scheyern im Wert von je 20 €",
    "nums": [
     "01747",
     "03800",
@@ -457,7 +457,7 @@
   },
   {
    "day": 9,
-   "prize": "Holzschneidebretter Eiche von EICHENSEHER INGENIEURE (je 44 €)",
+   "prize": "Handgefertigte Holzschneidebretter aus massiver Eiche, 35 cm von EICHENSEHER INGENIEURE im Wert von je 44 €",
    "nums": [
     "00486",
     "00511",
@@ -509,6 +509,69 @@
     "09882",
     "09896",
     "09990"
+   ],
+   "endz": null
+  },
+  {
+   "day": 10,
+   "prize": "Reisetaschen mit Kleidersack Travelite BASICS von GSB im Wert von je 79,50 €",
+   "nums": [
+    "00628",
+    "02199",
+    "03683",
+    "03864",
+    "04079",
+    "05023",
+    "06761",
+    "07255",
+    "07871",
+    "09616"
+   ],
+   "endz": null
+  },
+  {
+   "day": 10,
+   "prize": "Geschenktüten von Haar-Genau im Wert von je 35 €",
+   "nums": [
+    "00218",
+    "00522",
+    "00716",
+    "00957",
+    "01168",
+    "01365",
+    "03095",
+    "04007",
+    "04512",
+    "04814",
+    "05431",
+    "06178",
+    "06965",
+    "07121",
+    "09512",
+    "09563",
+    "09875"
+   ],
+   "endz": null
+  },
+  {
+   "day": 10,
+   "prize": "Doppel-Popcorn-Gutscheine vom Cineplex Pfaffenhofen im Wert von je 11 €",
+   "nums": [
+    "00264",
+    "00657",
+    "01985",
+    "02604",
+    "02736",
+    "02794",
+    "03564",
+    "04246",
+    "04605",
+    "04788",
+    "05751",
+    "06001",
+    "06343",
+    "08690",
+    "09076"
    ],
    "endz": null
   }
