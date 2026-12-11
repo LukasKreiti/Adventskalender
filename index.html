@@ -236,7 +236,7 @@ function formatPeople(list){
 }
 function loadNums(){
   const s=store.get("lc26-people");
-  nums=parsePeople(s||DEFAULT_PEOPLE);
+  nums=parsePeople(DEFAULT_PEOPLE+"\n"+(s||""));
   if(!nums.length)nums=parsePeople(DEFAULT_PEOPLE);
   $("nums").value=formatPeople(nums);
 }
