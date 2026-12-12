@@ -1,6 +1,6 @@
 {
- "lastDay": 11,
- "updatedAt": "2026-12-11T07:44:14Z",
+ "lastDay": 12,
+ "updatedAt": "2026-12-12T07:27:47Z",
  "draws": [
   {
    "day": 1,
@@ -658,6 +658,27 @@
     "04609",
     "04706",
     "09683"
+   ],
+   "endz": null
+  },
+  {
+   "day": 12,
+   "prize": "Gutscheine von Pucher Dorfheim e. V. im Wert von je 20 €",
+   "nums": [
+    "00314",
+    "01765",
+    "02593",
+    "08278",
+    "09510"
+   ],
+   "endz": null
+  },
+  {
+   "day": 12,
+   "prize": "Flex Akku-Schlagbohrschrauber PD 2G 18.0-EC LD TC vom MOSER Agrar & Baufachzentrum im Wert von je 239 €",
+   "nums": [
+    "03189",
+    "07191"
    ],
    "endz": null
   }
