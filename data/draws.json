@@ -1,6 +1,6 @@
 {
- "lastDay": 12,
- "updatedAt": "2026-12-12T07:27:47Z",
+ "lastDay": 13,
+ "updatedAt": "2026-12-13T07:54:17Z",
  "draws": [
   {
    "day": 1,
@@ -679,6 +679,31 @@
    "nums": [
     "03189",
     "07191"
+   ],
+   "endz": null
+  },
+  {
+   "day": 13,
+   "prize": "IR-Wärmeplatten selbstklebend von Thermo GmbH im Wert von je 100 €",
+   "nums": [
+    "01625",
+    "02414",
+    "04248",
+    "04630",
+    "05553",
+    "06188",
+    "08594",
+    "08785",
+    "09142",
+    "09843"
+   ],
+   "endz": null
+  },
+  {
+   "day": 13,
+   "prize": "Überraschungspaket im Wert von 246 €",
+   "nums": [
+    "02991"
    ],
    "endz": null
   }
