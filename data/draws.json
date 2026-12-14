@@ -1,6 +1,6 @@
 {
- "lastDay": 13,
- "updatedAt": "2026-12-13T07:54:17Z",
+ "lastDay": 14,
+ "updatedAt": "2026-12-14T08:14:11Z",
  "draws": [
   {
    "day": 1,
@@ -704,6 +704,24 @@
    "prize": "Überraschungspaket im Wert von 246 €",
    "nums": [
     "02991"
+   ],
+   "endz": null
+  },
+  {
+   "day": 14,
+   "prize": "Gutscheine von Andre Augenoptik GmbH im Wert von je 50 €",
+   "nums": [
+    "00531",
+    "01266",
+    "07229"
+   ],
+   "endz": null
+  },
+  {
+   "day": 14,
+   "prize": "Gutschein für 2 VIP-Karten mit Parkplatzberechtigung für ein Spiel des ERC Ingolstadt am Freitag den 29.1.27 von FREIHOF Kugler Partnerschaft mbB im Wert von 200 €",
+   "nums": [
+    "03413"
    ],
    "endz": null
   }
