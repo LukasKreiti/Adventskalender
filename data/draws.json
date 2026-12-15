@@ -1,6 +1,6 @@
 {
- "lastDay": 14,
- "updatedAt": "2026-12-14T08:14:11Z",
+ "lastDay": 15,
+ "updatedAt": "2026-12-15T07:50:25Z",
  "draws": [
   {
    "day": 1,
@@ -722,6 +722,67 @@
    "prize": "Gutschein für 2 VIP-Karten mit Parkplatzberechtigung für ein Spiel des ERC Ingolstadt am Freitag den 29.1.27 von FREIHOF Kugler Partnerschaft mbB im Wert von 200 €",
    "nums": [
     "03413"
+   ],
+   "endz": null
+  },
+  {
+   "day": 15,
+   "prize": "1 Ster Brennholz im Wert von je 100 €",
+   "nums": [
+    "00204",
+    "02761",
+    "03796",
+    "08090",
+    "08489"
+   ],
+   "endz": null
+  },
+  {
+   "day": 15,
+   "prize": "Gutscheine vom Schuhhaus Hans Zirngibl im Wert von je 25 €",
+   "nums": [
+    "01941",
+    "02072",
+    "02399",
+    "02915",
+    "04680",
+    "05681",
+    "06985",
+    "08578",
+    "09351",
+    "09898"
+   ],
+   "endz": null
+  },
+  {
+   "day": 15,
+   "prize": "Sixpacks von Müllerbräu im Wert von je 6,99 €",
+   "nums": [
+    "00018",
+    "00072",
+    "00374",
+    "00519",
+    "01083",
+    "01132",
+    "01819",
+    "02313",
+    "02874",
+    "03353",
+    "03389",
+    "04940",
+    "05355",
+    "05723",
+    "05781",
+    "05855",
+    "06588",
+    "06767",
+    "06812",
+    "07461",
+    "07600",
+    "07625",
+    "08304",
+    "08352",
+    "09769"
    ],
    "endz": null
   }
