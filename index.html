@@ -83,7 +83,7 @@ button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px soli
 </style>
 <section class="band upd"><div class="wrap">
   <h2 style="font-size:24px">Falls ein Tag fehlt</h2>
-  <p style="margin:8px 0 0;max-width:62ch">Die Gewinnlisten kommen aus der Datei draws.json neben dieser Seite. Aktueller Stand: bis zum <b id="last">9. Dezember</b>. Wenn ein Tag noch fehlt, kannst du ihn selbst nachladen:</p>
+  <p style="margin:8px 0 0;max-width:62ch">Die Gewinnlisten werden jeden Tag um 7 und um 10 Uhr automatisch vom Lionsclub geholt. Aktueller Stand: bis zum <b id="last">9. Dezember</b>. Wenn ein Tag noch fehlt, kannst du ihn selbst nachladen:</p>
   <ol>
     <li>Öffne die <a href="https://lionsclub-pfaffenhofen.de/adventskalender-2026/">Gewinnseite des Lionsclubs</a>.</li>
     <li>Alles markieren und kopieren (Strg+A, Strg+C – am Handy „Alle auswählen“).</li>
@@ -198,7 +198,7 @@ function loadDraws(){
   draws=local;
   if(remote&&remote.draws.length&&lastOf(remote.draws)>=lastOf(local)){
     draws=remote.draws;
-    label="Aus draws.json"+(remote.at?" (zuletzt "+remote.at+")":"");
+    label="Täglich vom Lionsclub geholt"+(remote.at?" (zuletzt "+remote.at+")":"");
   }
   const last=lastOf(draws);
   $("last").textContent=last+". Dezember";
@@ -207,7 +207,7 @@ function loadDraws(){
 async function fetchRemote(){
   try{
     const ctl=new AbortController();const to=setTimeout(()=>ctl.abort(),10000);
-    const res=await fetch("draws.json?t="+Date.now(),{cache:"no-store",signal:ctl.signal});clearTimeout(to);
+    const res=await fetch("data/draws.json?t="+Date.now(),{cache:"no-store",signal:ctl.signal});clearTimeout(to);
     if(!res.ok)return;
     const d=await res.json();
     const list=(Array.isArray(d.draws)?d.draws:[]).map(x=>({
