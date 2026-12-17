@@ -1,6 +1,6 @@
 {
- "lastDay": 16,
- "updatedAt": "2026-12-16T06:51:12Z",
+ "lastDay": 17,
+ "updatedAt": "2026-12-17T06:52:02Z",
  "draws": [
   {
    "day": 1,
@@ -875,6 +875,70 @@
     "07003",
     "08056",
     "09260"
+   ],
+   "endz": null
+  },
+  {
+   "day": 17,
+   "prize": "Gutscheine vom Mühlenladen der Scheller Mühle im Wert von je 20 €",
+   "nums": [
+    "03127",
+    "03242",
+    "04937",
+    "05037",
+    "07742"
+   ],
+   "endz": null
+  },
+  {
+   "day": 17,
+   "prize": "Wochenende mit einem Fahrzeug von Autohaus Stiglmayr im Wert von 300 €",
+   "nums": [
+    "07334"
+   ],
+   "endz": null
+  },
+  {
+   "day": 17,
+   "prize": "Gutscheine vom Blumenhaus Wilco im Wert von je 10 €",
+   "nums": [
+    "00140",
+    "01139",
+    "01880",
+    "01885",
+    "02620",
+    "02822",
+    "03168",
+    "03283",
+    "03903",
+    "04697",
+    "04742",
+    "05049",
+    "05429",
+    "05440",
+    "05923",
+    "06364",
+    "06642",
+    "08178",
+    "08417",
+    "08534"
+   ],
+   "endz": null
+  },
+  {
+   "day": 17,
+   "prize": "Gutscheine von SNH Seizmeir Natursteinhandel GmbH im Wert von je 50 €",
+   "nums": [
+    "00506",
+    "00614",
+    "01923",
+    "02213",
+    "03388",
+    "03541",
+    "03603",
+    "04789",
+    "07686",
+    "09807"
    ],
    "endz": null
   }
