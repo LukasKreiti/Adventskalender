@@ -38,7 +38,7 @@ button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px soli
   <svg class="stars" viewBox="0 0 100 100" aria-hidden="true"><g fill="#e6b437"><path id="s" d="M50 5l6 18h19l-15 11 6 18-16-11-16 11 6-18-15-11h19z"/><use href="#s" transform="translate(30 45) scale(.5)"/><use href="#s" transform="translate(-5 50) scale(.35)"/></g></svg>
   <div class="wrap">
     <h1>Hat jemand von uns gewonnen?</h1>
-    <p>Lionsclub Pfaffenhofen · Adventskalender 2026. Drück auf Prüfen, dann siehst du für die Kalender von Kreiti, Kathi und Lukas, ob eine Nummer bei einer Ziehung dabei war, auch über die Endziffer.</p>
+    <p>Lionsclub Pfaffenhofen · Adventskalender 2026. Drück auf Prüfen, dann siehst du für die Kalender von Kreiti, Kathi, Lukas, Gero, Gabi und Rafaella, ob eine Nummer bei der heutigen Ziehung dabei war, auch über die Endziffer. Gewinne werden nur an dem Tag angezeigt, an dem sie gezogen wurden, Gewinne vom Wochenende zusätzlich am Montag.</p>
     <button class="go" id="check">Jetzt prüfen</button>
     <div class="verdict" id="verdict" aria-live="polite"></div>
   </div>
@@ -83,7 +83,7 @@ button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px soli
 </style>
 <section class="band upd"><div class="wrap">
   <h2 style="font-size:24px">Falls ein Tag fehlt</h2>
-  <p style="margin:8px 0 0;max-width:62ch">Die Gewinnlisten werden jeden Tag um 7 und um 10 Uhr automatisch vom Lionsclub geholt. Aktueller Stand: bis zum <b id="last">9. Dezember</b>. Wenn ein Tag noch fehlt, kannst du ihn selbst nachladen:</p>
+  <p style="margin:8px 0 0;max-width:62ch">Die Gewinnlisten kommen aus der Datei draws.json neben dieser Seite. Aktueller Stand: bis zum <b id="last">9. Dezember</b>. Wenn ein Tag noch fehlt, kannst du ihn selbst nachladen:</p>
   <ol>
     <li>Öffne die <a href="https://lionsclub-pfaffenhofen.de/adventskalender-2026/">Gewinnseite des Lionsclubs</a>.</li>
     <li>Alles markieren und kopieren (Strg+A, Strg+C – am Handy „Alle auswählen“).</li>
@@ -198,7 +198,7 @@ function loadDraws(){
   draws=local;
   if(remote&&remote.draws.length&&lastOf(remote.draws)>=lastOf(local)){
     draws=remote.draws;
-    label="Täglich vom Lionsclub geholt"+(remote.at?" (zuletzt "+remote.at+")":"");
+    label="Aus draws.json"+(remote.at?" (zuletzt "+remote.at+")":"");
   }
   const last=lastOf(draws);
   $("last").textContent=last+". Dezember";
@@ -206,11 +206,10 @@ function loadDraws(){
 }
 async function fetchRemote(){
   try{
-    const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),10000);
-    const r=await fetch("data/draws.json?t="+Date.now(),{cache:"no-store",signal:ctl.signal});
-    clearTimeout(timer);
-    if(!r.ok)return;
-    const d=await r.json();
+    const ctl=new AbortController();const to=setTimeout(()=>ctl.abort(),10000);
+    const res=await fetch("draws.json?t="+Date.now(),{cache:"no-store",signal:ctl.signal});clearTimeout(to);
+    if(!res.ok)return;
+    const d=await res.json();
     const list=(Array.isArray(d.draws)?d.draws:[]).map(x=>({
       day:+x.day,prize:String(x.prize||""),
       nums:(Array.isArray(x.nums)?x.nums:[]).map(String).filter(n=>/^\d{5}$/.test(n)),
@@ -236,12 +235,28 @@ function formatPeople(list){
 }
 function loadNums(){
   const s=store.get("lc26-people");
+  // Eingebaute Personen immer anzeigen, eigene gespeicherte Nummern kommen dazu
   nums=parsePeople(DEFAULT_PEOPLE+"\n"+(s||""));
   if(!nums.length)nums=parsePeople(DEFAULT_PEOPLE);
   $("nums").value=formatPeople(nums);
 }
+// Heutiger Tag im Dezember (deutsche Zeit), sonst null
+function todayDay(){
+  const p=new Intl.DateTimeFormat("de-DE",{timeZone:"Europe/Berlin",day:"numeric",month:"numeric"}).formatToParts(new Date());
+  const day=+p.find(x=>x.type==="day").value,mon=+p.find(x=>x.type==="month").value;
+  return mon===12&&day>=1&&day<=24?day:null;
+}
+// Sichtbare Ziehungstage: heute; montags zusätzlich Samstag und Sonntag
+function shownDays(){
+  const t=todayDay();if(t==null)return [];
+  const wd=new Date(Date.UTC(2026,11,t)).getUTCDay(); // 1 = Montag
+  return wd===1?[t-2,t-1,t].filter(d=>d>=1):[t];
+}
+const dayLabel=ds=>ds.length>1?`${ds[0]}. bis ${ds.at(-1)}. Dezember`:`${ds[0]}. Dezember`;
+// Nur Gewinne der sichtbaren Tage
 function wins(n){
-  return draws.filter(d=>d.nums.includes(n)||(d.endz&&d.endz.includes(n.slice(-1))));
+  const ds=shownDays();
+  return draws.filter(d=>ds.includes(d.day)&&(d.nums.includes(n)||(d.endz&&d.endz.includes(n.slice(-1)))));
 }
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function render(checked){
@@ -249,17 +264,23 @@ function render(checked){
     const head=`${who?`<div class="who">${esc(who)}</div>`:""}<div class="n">${esc(n)}</div>`;
     if(!checked)return `<div class="t">${head}<div class="s">noch nicht geprüft</div></div>`;
     const w=wins(n);
-    if(!w.length)return `<div class="t pop">${head}<span class="badge">Kein Gewinn</span></div>`;
+    if(!w.length)return `<div class="t pop">${head}<span class="badge">${shownDays().length>1?"Kein Gewinn":"Heute kein Gewinn"}</span></div>`;
     return `<div class="t won pop">${head}<span class="badge">Gewonnen!</span>${w.map(x=>`<div class="s">${x.day}. Dez · ${esc(x.prize||"Gewinn")}${x.endz?" (Endziffer)":""}</div>`).join("")}</div>`;
   }).join("");
   if(checked){
+    const t=todayDay(),ds=shownDays();
+    if(t==null){$("verdict").textContent="Heute gibt es keine Ziehung. Die Ziehungen laufen vom 1. bis 24. Dezember.";return}
+    const when=ds.length>1?`am Wochenende und heute (${dayLabel(ds)})`:`heute (${t}. Dezember)`;
     const hit=nums.filter(x=>wins(x.n).length);
     if(hit.length){
       const names=[...new Set(hit.map(x=>x.who||"Nummer "+x.n))];
       const say=names.length===1?names[0]+" hat":names.slice(0,-1).join(", ")+" und "+names.at(-1)+" haben";
-      $("verdict").textContent=`🎉 ${say} gewonnen! (${hit.map(x=>x.n).join(", ")}) Abholen bei Kratzer-Bikes mit dem Kalender.`;
+      const hd=[...new Set(hit.flatMap(x=>wins(x.n).map(w=>w.day)))].sort((a,b)=>a-b);
+      const won=hd.length===1&&hd[0]===t?`heute (${t}. Dezember)`:"am "+hd.map(d=>d+".").join(" und ")+" Dezember";
+      $("verdict").textContent=`🎉 ${say} ${won} gewonnen! (${hit.map(x=>x.n).join(", ")}) Abholen bei Kratzer-Bikes mit dem Kalender.`;
       confetti();
-    }else $("verdict").textContent="Leider noch kein Gewinn dabei. Morgen wieder schauen!";
+    }else if(!draws.some(d=>d.day===t)){$("verdict").textContent=`Die Ziehung vom ${t}. Dezember ist noch nicht da. Später nochmal prüfen!`}
+    else $("verdict").textContent=`Leider kein Gewinn ${when}. Morgen wieder schauen!`;
   }else $("verdict").textContent="";
 }
 
