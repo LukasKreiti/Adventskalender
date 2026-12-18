@@ -1,6 +1,6 @@
 {
- "lastDay": 17,
- "updatedAt": "2026-12-17T06:52:02Z",
+ "lastDay": 18,
+ "updatedAt": "2026-12-18T06:51:59Z",
  "draws": [
   {
    "day": 1,
@@ -939,6 +939,51 @@
     "04789",
     "07686",
     "09807"
+   ],
+   "endz": null
+  },
+  {
+   "day": 18,
+   "prize": "Liegestühle von GSB im Wert von je 30 €",
+   "nums": [
+    "00661",
+    "01493",
+    "01561",
+    "01927",
+    "02702",
+    "03013",
+    "03112",
+    "07238",
+    "07316",
+    "08610",
+    "08961"
+   ],
+   "endz": null
+  },
+  {
+   "day": 18,
+   "prize": "Gutscheine vom Blumenstadl Pfaffenhofen im Wert von je 20 €",
+   "nums": [
+    "01331",
+    "04828",
+    "06479"
+   ],
+   "endz": null
+  },
+  {
+   "day": 18,
+   "prize": "Hochwertige Uhren von Chronos Manufactures im Wert von je 350 €",
+   "nums": [
+    "02064",
+    "02257",
+    "03838",
+    "04907",
+    "06243",
+    "06800",
+    "06900",
+    "07066",
+    "07934",
+    "08755"
    ],
    "endz": null
   }
