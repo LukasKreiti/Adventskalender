@@ -1,6 +1,6 @@
 {
- "lastDay": 18,
- "updatedAt": "2026-12-18T06:51:59Z",
+ "lastDay": 19,
+ "updatedAt": "2026-12-19T06:45:02Z",
  "draws": [
   {
    "day": 1,
@@ -984,6 +984,31 @@
     "07066",
     "07934",
     "08755"
+   ],
+   "endz": null
+  },
+  {
+   "day": 19,
+   "prize": "Apple iPad Wi-Fi 128GB mit Pencil von camLine GmbH im Wert von 588 €",
+   "nums": [
+    "09444"
+   ],
+   "endz": null
+  },
+  {
+   "day": 19,
+   "prize": "Gutscheine von der Hofmetzgerei Waldinger im Wert von je 25 €",
+   "nums": [
+    "02914",
+    "04417",
+    "05601",
+    "06472",
+    "06643",
+    "07082",
+    "07246",
+    "07475",
+    "07806",
+    "09288"
    ],
    "endz": null
   }
