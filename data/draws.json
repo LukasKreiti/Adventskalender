@@ -1,6 +1,6 @@
 {
- "lastDay": 19,
- "updatedAt": "2026-12-19T06:45:02Z",
+ "lastDay": 20,
+ "updatedAt": "2026-12-20T06:47:43Z",
  "draws": [
   {
    "day": 1,
@@ -1009,6 +1009,26 @@
     "07475",
     "07806",
     "09288"
+   ],
+   "endz": null
+  },
+  {
+   "day": 20,
+   "prize": "Gutschein vom Aktiv- und Wohlfühlhotel Hammerhof im Wert von 300 €",
+   "nums": [
+    "04672"
+   ],
+   "endz": null
+  },
+  {
+   "day": 20,
+   "prize": "Gutscheine von Da Nuccio Ristorante & Pizzeria im Wert von je 15 €",
+   "nums": [
+    "00640",
+    "00929",
+    "09107",
+    "09756",
+    "09947"
    ],
    "endz": null
   }
