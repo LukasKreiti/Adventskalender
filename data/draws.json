@@ -1,6 +1,6 @@
 {
- "lastDay": 20,
- "updatedAt": "2026-12-20T06:47:43Z",
+ "lastDay": 21,
+ "updatedAt": "2026-12-21T07:15:49Z",
  "draws": [
   {
    "day": 1,
@@ -1029,6 +1029,73 @@
     "09107",
     "09756",
     "09947"
+   ],
+   "endz": null
+  },
+  {
+   "day": 21,
+   "prize": "Hochwertige Uhren von Chronos Manufactures im Wert von je 350 €",
+   "nums": [
+    "01006",
+    "03788",
+    "05323",
+    "05418",
+    "05767",
+    "06805",
+    "07356",
+    "07621",
+    "08183",
+    "08866"
+   ],
+   "endz": null
+  },
+  {
+   "day": 21,
+   "prize": "Wochenende mit einem E-Auto XPENG von BMW Hofmann im Wert von 250 €",
+   "nums": [
+    "04766"
+   ],
+   "endz": null
+  },
+  {
+   "day": 21,
+   "prize": "Gutscheine vom Café Agil im Wert von je 10 €",
+   "nums": [
+    "00684",
+    "02611",
+    "03027",
+    "04441",
+    "07048",
+    "07406",
+    "07780",
+    "07797",
+    "08651",
+    "09161"
+   ],
+   "endz": null
+  },
+  {
+   "day": 21,
+   "prize": "Hochwertige Bücher von Volk Verlag im Wert von je 49,90 €",
+   "nums": [
+    "00715",
+    "02202",
+    "03067",
+    "03738",
+    "04344",
+    "05047",
+    "06641",
+    "07540",
+    "07694",
+    "08923"
+   ],
+   "endz": null
+  },
+  {
+   "day": 21,
+   "prize": "Überraschungspaket im Wert von 296 €",
+   "nums": [
+    "02512"
    ],
    "endz": null
   }
