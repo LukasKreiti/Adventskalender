@@ -1,6 +1,6 @@
 {
- "lastDay": 21,
- "updatedAt": "2026-12-21T07:15:49Z",
+ "lastDay": 22,
+ "updatedAt": "2026-12-22T06:56:59Z",
  "draws": [
   {
    "day": 1,
@@ -1096,6 +1096,47 @@
    "prize": "Überraschungspaket im Wert von 296 €",
    "nums": [
     "02512"
+   ],
+   "endz": null
+  },
+  {
+   "day": 22,
+   "prize": "Gutscheine von vhs Landkreis Pfaffenhofen a.d.Ilm im Wert von je 20 €",
+   "nums": [
+    "06085",
+    "06592",
+    "07799",
+    "08730",
+    "09323"
+   ],
+   "endz": null
+  },
+  {
+   "day": 22,
+   "prize": "Gutscheine von Louis Vinothek im Wert von je 15 €",
+   "nums": [
+    "03400",
+    "03565",
+    "05321",
+    "05940",
+    "06438"
+   ],
+   "endz": null
+  },
+  {
+   "day": 22,
+   "prize": "Hochwertige Uhren von Chronos Manufactures im Wert von je 350 €",
+   "nums": [
+    "01931",
+    "03167",
+    "03450",
+    "03815",
+    "04382",
+    "04553",
+    "04709",
+    "05369",
+    "08517",
+    "09796"
    ],
    "endz": null
   }
