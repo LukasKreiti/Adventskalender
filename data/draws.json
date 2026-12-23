@@ -1,6 +1,6 @@
 {
- "lastDay": 22,
- "updatedAt": "2026-12-22T06:56:59Z",
+ "lastDay": 23,
+ "updatedAt": "2026-12-23T06:56:32Z",
  "draws": [
   {
    "day": 1,
@@ -1137,6 +1137,46 @@
     "05369",
     "08517",
     "09796"
+   ],
+   "endz": null
+  },
+  {
+   "day": 23,
+   "prize": "Hochwertige Uhren von Chronos Manufactures im Wert von je 350 €",
+   "nums": [
+    "00570",
+    "00788",
+    "02177",
+    "04120",
+    "05262",
+    "05485",
+    "07174",
+    "08209",
+    "09392",
+    "09841"
+   ],
+   "endz": null
+  },
+  {
+   "day": 23,
+   "prize": "Gutscheine von Marion Moden Pfaffenhofen im Wert von je 30 €",
+   "nums": [
+    "03304",
+    "04286",
+    "06169",
+    "08039"
+   ],
+   "endz": null
+  },
+  {
+   "day": 23,
+   "prize": "Gutscheine von Bavarian Hunters im Wert von je 25 €",
+   "nums": [
+    "01478",
+    "02368",
+    "02783",
+    "03241",
+    "08889"
    ],
    "endz": null
   }
