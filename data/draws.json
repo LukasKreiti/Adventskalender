@@ -1,6 +1,6 @@
 {
- "lastDay": 23,
- "updatedAt": "2026-12-23T06:56:32Z",
+ "lastDay": 24,
+ "updatedAt": "2026-12-24T06:57:40Z",
  "draws": [
   {
    "day": 1,
@@ -1177,6 +1177,30 @@
     "02783",
     "03241",
     "08889"
+   ],
+   "endz": null
+  },
+  {
+   "day": 24,
+   "prize": "MS Surface Pro for Business (11. Edition) mit Tastatur von Stahl IT-Systempartner im Wert von 1.900 €",
+   "nums": [
+    "03371"
+   ],
+   "endz": null
+  },
+  {
+   "day": 24,
+   "prize": "Sparkassenbuch der Sparkasse Pfaffenhofen im Wert von 1.000 €",
+   "nums": [
+    "06918"
+   ],
+   "endz": null
+  },
+  {
+   "day": 24,
+   "prize": "Riese & Müller Carrie E-Lastenrad inkl. Zubehör von Kratzer Bikes im Wert von 7.298 €",
+   "nums": [
+    "06584"
    ],
    "endz": null
   }
